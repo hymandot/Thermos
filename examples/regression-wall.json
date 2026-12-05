@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Two-layer reference wall",
+    "conditions": {
+      "indoor_c": 30,
+      "outdoor_c": 3,
+      "area_m2": 2,
+      "inside_h_w_m2k": 10,
+      "outside_h_w_m2k": 10
+    },
+    "layers": [
+      {
+        "name": "Reference board",
+        "thickness_m": 0.1,
+        "conductivity_w_mk": 0.2
+      },
+      {
+        "name": "Mineral wool",
+        "thickness_m": 0.08,
+        "conductivity_w_mk": 0.04,
+        "reference_id": "mineral-wool"
+      }
+    ],
+    "energy": {
+      "operating_hours_per_year": 1800,
+      "heating_efficiency": 0.9,
+      "price_per_kwh": 0.22,
+      "currency": "USD"
+    },
+    "alternatives": [
+      {
+        "name": "Add 60 mm EPS",
+        "layers": [
+          {
+            "name": "Reference board",
+            "thickness_m": 0.1,
+            "conductivity_w_mk": 0.2
+          },
+          {
+            "name": "Mineral wool",
+            "thickness_m": 0.08,
+            "conductivity_w_mk": 0.04,
+            "reference_id": "mineral-wool"
+          },
+          {
+            "name": "Expanded polystyrene",
+            "thickness_m": 0.06,
+            "conductivity_w_mk": 0.036,
+            "reference_id": "eps"
+          }
+        ],
+        "installed_cost": 45
+      }
+    ]
+  }
+}

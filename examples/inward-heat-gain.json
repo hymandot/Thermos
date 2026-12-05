@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Inward heat gain",
+    "conditions": {
+      "indoor_c": 23,
+      "outdoor_c": 39,
+      "area_m2": 12,
+      "inside_h_w_m2k": null,
+      "outside_h_w_m2k": 18
+    },
+    "layers": [
+      {
+        "name": "Normal-weight concrete",
+        "thickness_m": 0.15,
+        "conductivity_w_mk": 1.65,
+        "reference_id": "concrete"
+      }
+    ],
+    "energy": {
+      "operating_hours_per_year": 900,
+      "heating_efficiency": 0.9,
+      "price_per_kwh": null,
+      "currency": "USD"
+    },
+    "alternatives": [
+      {
+        "name": "50 mm EPS",
+        "layers": [
+          {
+            "name": "Normal-weight concrete",
+            "thickness_m": 0.15,
+            "conductivity_w_mk": 1.65,
+            "reference_id": "concrete"
+          },
+          {
+            "name": "Expanded polystyrene",
+            "thickness_m": 0.05,
+            "conductivity_w_mk": 0.036,
+            "reference_id": "eps"
+          }
+        ],
+        "installed_cost": null
+      }
+    ]
+  }
+}

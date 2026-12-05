@@ -1,0 +1,68 @@
+name: Thermos CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+          - runner: windows-2022
+            target: x86_64-pc-windows-msvc
+    runs-on: ${{ matrix.runner }}
+    env:
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        run: rustup toolchain install 1.88.0 --profile minimal --component rustfmt,clippy --target ${{ matrix.target }}
+      - name: Install Linux desktop test dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb xauth xdotool libxkbcommon-x11-0 libxcursor1 libxi6 libxrandr2
+      - name: Formatting
+        run: cargo fmt --all -- --check
+      - name: Lint
+        run: cargo clippy --locked --all-targets --target ${{ matrix.target }} -- -D warnings
+      - name: Test
+        run: cargo test --locked --target ${{ matrix.target }}
+      - name: Release build
+        env:
+          RUSTFLAGS: ${{ runner.os == 'Windows' && '-C target-feature=+crt-static' || '' }}
+        run: cargo build --locked --release --bins --target ${{ matrix.target }}
+      - name: Analytical experiment
+        run: cargo run --locked --bin thermos-experiment --target ${{ matrix.target }}
+      - name: Linux desktop launch and process benchmark
+        if: runner.os == 'Linux'
+        run: xvfb-run -a python3 scripts/desktop_benchmark.py --trials 1 --idle-seconds 1 --binary target/${{ matrix.target }}/release/thermos
+      - name: Package native Windows build
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Path dist/portable
+          Copy-Item target/${{ matrix.target }}/release/thermos.exe dist/portable/
+          Copy-Item README.md, MATERIALS.md, TECHNICAL_PAPER.md, VERIFICATION.md, LICENSE, THIRD_PARTY_NOTICES.txt dist/portable/
+          Copy-Item examples dist/portable/examples -Recurse
+          Compress-Archive -Path dist/portable/* -DestinationPath dist/thermos-windows-x86_64.zip
+          Expand-Archive -Path dist/thermos-windows-x86_64.zip -DestinationPath dist/check
+          if (!(Test-Path dist/check/thermos.exe)) { throw 'Packaged executable is missing.' }
+          if ((Get-FileHash dist/check/thermos.exe).Hash -ne (Get-FileHash dist/portable/thermos.exe).Hash) { throw 'Packaged executable hash differs.' }
+          Get-FileHash dist/thermos-windows-x86_64.zip -Algorithm SHA256
+      - name: Upload portable Windows package
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: thermos-windows-x86_64
+          path: dist/thermos-windows-x86_64.zip
+          if-no-files-found: error

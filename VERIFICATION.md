@@ -12,7 +12,7 @@
 | Versioned JSON, CSV and HTML reports | Passed | Round-trip, safe overwrite, invalid file, version and export tests passed. A live Linux session saved and reopened the optimized project and produced CSV and HTML exports. The reference HTML rendered to a three-page A4 PDF in WeasyPrint. |
 | English documentation, materials, examples and licensing | Passed | The source contains the README, technical paper, material sources, three example projects, MIT license and dependency notices. |
 | Formatting, lint and Linux release build | Passed | `cargo fmt --all -- --check`, strict Clippy and the locked release build succeeded. All 14 integration tests passed. |
-| Reproducible experiments and performance measurement | Passed on Linux | Release compute and X11 window benchmarks ran in Codex Cloud. Results are below. |
+| Reproducible experiments and performance measurement | Passed on Linux | Release compute and X11 window benchmarks ran on a hosted Linux instance. Results are below. |
 | Portable Windows x86-64 archive | Passed for cross-build and archive verification | The GNU cross-build produced a Windows GUI PE32+ executable. Inspection showed only Windows system DLL imports. The archive was checked against the built executable. |
 | Native Windows tests, runtime and memory on a 4 GB machine | Unverified | The Cloud executor is Linux. The GitHub Actions workflow configures native MSVC build, tests and packaging. `actionlint` passed locally. A hosted Windows job was unavailable in the local repository. |
 | Experimental accuracy in a real assembly | Unverified | Verification used analytical solutions and deterministic software experiments. Physical validation would require independent measurements. |

@@ -34,6 +34,7 @@ pub struct Files {
     action: FileAction,
     directory: PathBuf,
     path: String,
+    selected_path: Option<PathBuf>,
     entries: Vec<(PathBuf, bool)>,
     replacement: Option<PathBuf>,
     error: Option<String>,
@@ -55,6 +56,7 @@ impl Files {
             action,
             directory: directory.into(),
             path,
+            selected_path: None,
             entries: Vec::new(),
             replacement: None,
             error: None,
@@ -103,6 +105,7 @@ impl Files {
         self.directory = directory;
         self.error = None;
         self.replacement = None;
+        self.selected_path = None;
     }
 
     fn submit(&mut self) -> Option<FileRequest> {
@@ -111,7 +114,10 @@ impl Files {
             self.error = Some("Enter a file name or an absolute path.".into());
             return None;
         }
-        let mut path = self.directory.join(entered);
+        let mut path = self
+            .selected_path
+            .clone()
+            .unwrap_or_else(|| self.directory.join(entered));
         if path.is_dir() {
             self.navigate(path);
             self.path.clear();
@@ -188,6 +194,7 @@ impl Files {
                             next_directory = Some(file.clone());
                         } else {
                             self.path = filename.to_string();
+                            self.selected_path = Some(file.clone());
                         }
                     }
                     if item.double_clicked() && !*is_directory {
@@ -204,6 +211,9 @@ impl Files {
                 .desired_width(f32::INFINITY)
                 .hint_text("File name or absolute path"),
         );
+        if path_response.changed() {
+            self.selected_path = None;
+        }
         let enter =
             path_response.lost_focus() && ui.input(|input| input.key_pressed(egui::Key::Enter));
         if let Some(error) = &self.error {
@@ -229,5 +239,25 @@ impl Files {
         let modal = Modal::new(Id::new("thermos_file_modal")).show(context, |ui| self.contents(ui));
         let close = modal.should_close();
         modal.inner.or_else(|| close.then_some(FileRequest::Cancel))
+    }
+}
+
+#[cfg(all(test, unix))]
+mod tests {
+    use super::*;
+    use std::ffi::OsString;
+    use std::os::unix::ffi::OsStringExt;
+
+    #[test]
+    fn selected_project_keeps_its_native_filename() {
+        let directory = tempfile::tempdir().unwrap();
+        let native_name = OsString::from_vec(b"wall-\xff.json".to_vec());
+        let path = directory.path().join(native_name);
+        let mut picker = Files::new(FileAction::Open, directory.path());
+        picker.path = path.file_name().unwrap().to_string_lossy().into_owned();
+        picker.selected_path = Some(path.clone());
+        assert!(
+            matches!(picker.submit(), Some(FileRequest::Execute(FileAction::Open, selected, false)) if selected == path)
+        );
     }
 }

@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "project": {
+    "name": "Winter masonry retrofit",
+    "conditions": {
+      "indoor_c": 21,
+      "outdoor_c": -4,
+      "area_m2": 40,
+      "inside_h_w_m2k": 7.7,
+      "outside_h_w_m2k": 25
+    },
+    "layers": [
+      {
+        "name": "Gypsum board",
+        "thickness_m": 0.0125,
+        "conductivity_w_mk": 0.17,
+        "reference_id": "gypsum"
+      },
+      {
+        "name": "Clay brick",
+        "thickness_m": 0.2,
+        "conductivity_w_mk": 0.72,
+        "reference_id": "brick"
+      }
+    ],
+    "energy": {
+      "operating_hours_per_year": 2400,
+      "heating_efficiency": 0.85,
+      "price_per_kwh": 0.16,
+      "currency": "USD"
+    },
+    "alternatives": [
+      {
+        "name": "80 mm mineral wool",
+        "layers": [
+          {
+            "name": "Gypsum board",
+            "thickness_m": 0.0125,
+            "conductivity_w_mk": 0.17,
+            "reference_id": "gypsum"
+          },
+          {
+            "name": "Clay brick",
+            "thickness_m": 0.2,
+            "conductivity_w_mk": 0.72,
+            "reference_id": "brick"
+          },
+          {
+            "name": "Mineral wool",
+            "thickness_m": 0.08,
+            "conductivity_w_mk": 0.04,
+            "reference_id": "mineral-wool"
+          }
+        ],
+        "installed_cost": 1900
+      },
+      {
+        "name": "120 mm EPS",
+        "layers": [
+          {
+            "name": "Gypsum board",
+            "thickness_m": 0.0125,
+            "conductivity_w_mk": 0.17,
+            "reference_id": "gypsum"
+          },
+          {
+            "name": "Clay brick",
+            "thickness_m": 0.2,
+            "conductivity_w_mk": 0.72,
+            "reference_id": "brick"
+          },
+          {
+            "name": "Expanded polystyrene",
+            "thickness_m": 0.12,
+            "conductivity_w_mk": 0.036,
+            "reference_id": "eps"
+          }
+        ],
+        "installed_cost": 2400
+      }
+    ]
+  }
+}

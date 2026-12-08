@@ -14,7 +14,8 @@
 | Formatting, lint and Linux release build | Passed | `cargo fmt --all -- --check`, strict Clippy and the locked release build succeeded. All 14 integration tests passed. |
 | Reproducible experiments and performance measurement | Passed on Linux | Release compute and X11 window benchmarks ran on a hosted Linux instance. Results are below. |
 | Portable Windows x86-64 archive | Passed for cross-build and archive verification | The GNU cross-build produced a Windows GUI PE32+ executable. Inspection showed only Windows system DLL imports. The archive was checked against the built executable. |
-| Native Windows tests, runtime and memory on a 4 GB machine | Unverified | The Cloud executor is Linux. The GitHub Actions workflow configures native MSVC build, tests and packaging. `actionlint` passed locally. A hosted Windows job was unavailable in the local repository. |
+| Native Windows build and automated tests | Passed | On the maintenance branch, the [Windows CI job](https://github.com/hymandot/Thermos/actions/runs/48117833221) passed the tests and analytical experiment, then built and uploaded a portable x64 package. |
+| Desktop runtime and memory on a 4 GB Windows machine | Unverified | The hosted job checks the build and tests. The interactive desktop measurements below are from Linux. |
 | Experimental accuracy in a real assembly | Unverified | Verification used analytical solutions and deterministic software experiments. Physical validation would require independent measurements. |
 
 ## Specified two-layer case

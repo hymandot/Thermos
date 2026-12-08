@@ -2,6 +2,8 @@
 
 Thermos is an offline desktop calculator for steady-state heat transfer through layers of a wall, roof or other planar assembly. Enter the assembly from indoors to outdoors, inspect the thermal profile, find a minimum insulation thickness, and compare the resulting energy estimates.
 
+Maintained by [HymanCodes](https://github.com/hymandot).
+
 ## Quick start
 
 1. On Windows x86-64, extract the portable archive and run `thermos.exe`. In a GitHub Actions run, download the `thermos-windows-x86_64` artifact and extract the ZIP inside it. On Linux, extract the release archive and run `./thermos`, or build and launch with the commands below. GitHub builds the Linux release on Ubuntu 24.04. The recorded Linux build used Debian 13.
